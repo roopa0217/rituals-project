@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Rituals — Vibe Coding Project Submission</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brown:  #2c1a0e;
+      --beige:  #faf7f2;
+      --tan:    #9b7e5e;
+      --gold:   #d4a853;
+      --gold-light: #f0d090;
+      --card-bg: #ffffff;
+      --border: #e8ddd0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--beige);
+      color: var(--brown);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ── PRINT STYLES ── */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 14mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 11.5px !important;
+        background: var(--beige) !important;
+      }
+
+      /* Cover fills one full page */
+      .cover {
+        min-height: 0 !important;
+        height: 273mm !important;
+        padding: 50px 40px !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        margin: -12mm -14mm !important;
+        width: calc(100% + 28mm) !important;
+      }
+      .cover-title { font-size: 48px !important; }
+      .cover-subtitle { font-size: 13px !important; }
+      .cover-meta-value { font-size: 13px !important; }
+
+      /* Body container */
+      .doc-body {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      /* Intro */
+      .doc-intro { padding: 24px 0 8px !important; }
+
+      /* Sections */
+      .section { margin-bottom: 32px !important; }
+      .section-header {
+        padding-top: 20px !important;
+        margin-bottom: 16px !important;
+      }
+      .section-title { font-size: 19px !important; padding-bottom: 12px !important; }
+      .section-number { font-size: 10px !important; margin-bottom: 5px !important; }
+
+      /* Dividers */
+      .gradient-divider { margin: 18px 0 !important; }
+
+      /* Body text */
+      .body-text { font-size: 11.5px !important; max-width: 100% !important; line-height: 1.75 !important; }
+
+      /* Feature cards */
+      .feature-grid { gap: 10px !important; }
+      .feature-card {
+        padding: 14px 16px !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+      }
+      .feature-card-icon { font-size: 20px !important; margin-bottom: 6px !important; }
+      .feature-card-title { font-size: 12px !important; }
+      .feature-card-desc { font-size: 11px !important; }
+
+      /* Step cards */
+      .steps-list { gap: 10px !important; }
+      .step-card {
+        padding: 14px 16px 14px 18px !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+      }
+      .step-number { width: 26px !important; height: 26px !important; font-size: 11px !important; }
+      .step-title { font-size: 13px !important; }
+      .prompt-block {
+        font-size: 11px !important;
+        padding: 11px 14px !important;
+        margin: 8px 0 !important;
+      }
+
+      /* Screenshot grid */
+      .screenshot-grid { gap: 10px !important; }
+      .screenshot-placeholder {
+        min-height: 110px !important;
+        padding: 20px 10px !important;
+        break-inside: avoid !important;
+      }
+
+      /* Learning cards */
+      .learning-cards { gap: 10px !important; }
+      .learning-card {
+        padding: 14px 16px !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+      }
+      .learning-num { width: 28px !important; height: 28px !important; font-size: 13px !important; }
+      .learning-headline { font-size: 12px !important; }
+      .learning-detail { font-size: 11px !important; }
+
+      /* Closing */
+      .closing-block {
+        padding: 28px 32px !important;
+        break-inside: avoid !important;
+      }
+      .closing-title { font-size: 17px !important; margin-bottom: 12px !important; }
+      .closing-text { font-size: 12px !important; max-width: 100% !important; }
+
+      /* Misc */
+      .badge { font-size: 10px !important; padding: 3px 10px !important; }
+      footer { padding: 16px 0 8px !important; font-size: 10px !important; margin-top: 20px !important; }
+
+      /* Page breaks */
+      .page-break { page-break-before: always !important; break-before: page !important; }
+    }
+
+    /* ════════════════════════════════
+       COVER PAGE
+    ════════════════════════════════ */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #2c1a0e 0%, #5c3620 40%, #9b7e5e 100%);
+      color: #faf7f2;
+      text-align: center;
+      padding: 60px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,83,0.18) 0%, transparent 70%);
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,83,0.12) 0%, transparent 70%);
+    }
+
+    .cover-motif {
+      font-size: 56px;
+      margin-bottom: 28px;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+      animation: none;
+    }
+
+    .cover-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+    }
+
+    .cover-title {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #faf7f2;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .cover-title span {
+      color: var(--gold-light);
+    }
+
+    .cover-subtitle {
+      font-size: 15px;
+      font-weight: 400;
+      color: rgba(250,247,242,0.75);
+      margin-bottom: 48px;
+      letter-spacing: 0.3px;
+    }
+
+    .cover-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 40px;
+    }
+
+    .cover-meta {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cover-meta-item {
+      text-align: center;
+    }
+
+    .cover-meta-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(250,247,242,0.5);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .cover-meta-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .cover-banner {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #2c1a0e, #d4a853, #9b7e5e, #d4a853, #2c1a0e);
+    }
+
+    /* ════════════════════════════════
+       DOCUMENT BODY
+    ════════════════════════════════ */
+    .doc-body {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 40px 80px;
+    }
+
+    /* ── Section wrapper ── */
+    .section {
+      margin-bottom: 72px;
+    }
+
+    /* ── Section header ── */
+    .section-header {
+      margin-bottom: 32px;
+      padding-top: 64px;
+    }
+
+    .section-number {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--tan);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--brown);
+      line-height: 1.2;
+      position: relative;
+      padding-bottom: 16px;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 48px; height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    /* ── Gradient divider ── */
+    .gradient-divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 48px 0;
+      opacity: 0.4;
+    }
+
+    /* ── Body text ── */
+    .body-text {
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: #3d2510;
+      max-width: 680px;
+    }
+
+    .body-text em {
+      font-style: italic;
+      color: var(--brown);
+    }
+
+    /* ════════════════════════════════
+       SECTION 3 — FEATURE CARDS
+    ════════════════════════════════ */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 12px rgba(44,26,14,0.06);
+      transition: box-shadow 0.2s;
+    }
+
+    .feature-card-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .feature-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 6px;
+    }
+
+    .feature-card-desc {
+      font-size: 13.5px;
+      color: var(--tan);
+      line-height: 1.6;
+    }
+
+    .tech-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      background: #f5ede0;
+      color: #6b4c2e;
+      border: 1px solid #e2cdb0;
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    /* ════════════════════════════════
+       SECTION 4 — STEP CARDS
+    ════════════════════════════════ */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      padding: 28px 28px 28px 32px;
+      box-shadow: 0 2px 10px rgba(44,26,14,0.05);
+    }
+
+    .step-card:nth-child(2) { border-left-color: #b8915c; }
+    .step-card:nth-child(3) { border-left-color: #c4a060; }
+    .step-card:nth-child(4) { border-left-color: #a8793a; }
+    .step-card:nth-child(5) { border-left-color: #8b6240; }
+    .step-card:nth-child(6) { border-left-color: #d4a853; }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .step-number {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brown), var(--tan));
+      color: #faf7f2;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brown);
+    }
+
+    .prompt-block {
+      background: #f5ede0;
+      border: 1px solid #e2cdb0;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 14px 0;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #5c3620;
+      font-style: italic;
+      position: relative;
+    }
+
+    .prompt-block::before {
+      content: '"';
+      position: absolute;
+      top: -4px; left: 12px;
+      font-size: 48px;
+      color: var(--gold);
+      opacity: 0.35;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .prompt-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--tan);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .result-text {
+      font-size: 13.5px;
+      color: #5a3f28;
+      line-height: 1.7;
+      padding-top: 6px;
+    }
+
+    .result-text strong {
+      color: var(--brown);
+      font-weight: 600;
+    }
+
+    /* ════════════════════════════════
+       SECTION 5 — SCREENSHOTS
+    ════════════════════════════════ */
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .screenshot-placeholder {
+      border: 2px dashed #c8b090;
+      border-radius: 14px;
+      padding: 40px 20px;
+      text-align: center;
+      background: #fdf8f1;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .screenshot-placeholder-icon {
+      font-size: 28px;
+      opacity: 0.5;
+    }
+
+    .screenshot-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--tan);
+    }
+
+    .screenshot-note {
+      font-size: 12px;
+      color: #b09070;
+      font-style: italic;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    /* ════════════════════════════════
+       SECTION 6 — LEARNINGS
+    ════════════════════════════════ */
+    .learning-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .learning-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 26px 28px;
+      box-shadow: 0 2px 10px rgba(44,26,14,0.05);
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .learning-num {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #b8793a);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .learning-content {}
+
+    .learning-headline {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 6px;
+    }
+
+    .learning-headline span {
+      color: var(--tan);
+    }
+
+    .learning-detail {
+      font-size: 13.5px;
+      color: #5a3f28;
+      line-height: 1.7;
+    }
+
+    /* ════════════════════════════════
+       SECTION 7 — CLOSING
+    ════════════════════════════════ */
+    .closing-block {
+      background: linear-gradient(135deg, #2c1a0e 0%, #5c3620 100%);
+      border-radius: 20px;
+      padding: 48px 44px;
+      color: #faf7f2;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .closing-block::before {
+      content: '🌿';
+      position: absolute;
+      top: -20px; right: 30px;
+      font-size: 120px;
+      opacity: 0.07;
+    }
+
+    .closing-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 18px;
+    }
+
+    .closing-text {
+      font-size: 16px;
+      line-height: 1.85;
+      color: rgba(250,247,242,0.85);
+      max-width: 640px;
+    }
+
+    .closing-text em {
+      color: var(--gold-light);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 40px 0 20px;
+      font-size: 12px;
+      color: var(--tan);
+      letter-spacing: 0.5px;
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    /* ── Intro area between cover and sections ── */
+    .doc-intro {
+      padding: 56px 0 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .doc-intro-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--tan);
+      margin-bottom: 6px;
+    }
+
+    .doc-intro-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brown);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     COVER PAGE
+══════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-motif">🌿</div>
+  <div class="cover-eyebrow">Vibe Coding Project · Path B: Build From Scratch</div>
+  <h1 class="cover-title">Our <span>Rituals</span></h1>
+  <p class="cover-subtitle">A shared habit tracker built for two — a vibe coding project</p>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Author</span>
+      <span class="cover-meta-value">Roopa Shreyas</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Date</span>
+      <span class="cover-meta-value">June 2026</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Built with</span>
+      <span class="cover-meta-value">Claude + Streamlit</span>
+    </div>
+  </div>
+  <div class="cover-banner"></div>
+</div>
+
+<!-- ══════════════════════════════════
+     DOCUMENT BODY
+══════════════════════════════════ -->
+<div class="doc-body">
+
+  <div class="doc-intro">
+    <p class="doc-intro-label">Project Submission</p>
+    <p class="doc-intro-title">Our Rituals — A Shared Habit Tracker 🌿</p>
+  </div>
+
+  <!-- ── SECTION 1 ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">Section 01</span>
+      <h2 class="section-title">What I Built</h2>
+    </div>
+    <p class="body-text">
+      Most habit trackers are a solo journey — just you, your streak, and the quiet pressure
+      to not break the chain. I wanted something more fun than that: a shared tracker where
+      two people could motivate each other, celebrate wins together, and make the whole thing
+      feel a little like a game. So I built <em>Our Rituals</em>, a two-person habit tracker
+      where both partners can log their habits, see each other's progress, and cheer each other on.
+    </p>
+    <br />
+    <p class="body-text">
+      It's built with Python and Streamlit, stores all data locally in SQLite, and visualizes
+      progress with Plotly charts. No accounts, no cloud — just a warm little app that lives
+      on your machine.
+    </p>
+  </div>
+
+  <div class="gradient-divider"></div>
+
+  <!-- ── SECTION 2 ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">Section 02</span>
+      <h2 class="section-title">App Overview</h2>
+    </div>
+
+    <p style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--tan);margin-bottom:18px;">The Four Pages</p>
+
+    <div class="feature-grid" style="margin-bottom:36px;">
+      <div class="feature-card">
+        <span class="feature-card-icon">📅</span>
+        <div class="feature-card-title">Today's Habits</div>
+        <div class="feature-card-desc">The heart of the app. Each partner logs habits as Done or Missed, and score cards update in real time. If a habit only applies to one partner, the other sees a clean "N/A" instead of a broken state.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-card-icon">➕</span>
+        <div class="feature-card-title">Manage Rituals</div>
+        <div class="feature-card-desc">Add, pause, or delete habits and assign them to one or both partners. Intentionally simple — low-friction habit management without over-engineering it.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-card-icon">📊</span>
+        <div class="feature-card-title">Analytics Dashboard</div>
+        <div class="feature-card-desc">Completion percentages per person with a trophy card for whoever's ahead, a daily line chart, a per-habit bar chart, a perfect-day streak counter, and a per-person heatmap.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-card-icon">⚙️</span>
+        <div class="feature-card-title">Settings</div>
+        <div class="feature-card-desc">Set your partner names so the app feels personal from the first screen. Clean and minimal — nothing else to configure.</div>
+      </div>
+    </div>
+
+    <p style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--tan);margin-bottom:14px;">Under the Hood</p>
+    <p class="body-text" style="margin-bottom:24px;">
+      All data lives in a local SQLite database (<code style="background:#f5ede0;padding:1px 6px;border-radius:4px;font-size:13px;color:#5c3620;">habits.db</code>) with three tables:
+      <code style="background:#f5ede0;padding:1px 6px;border-radius:4px;font-size:13px;color:#5c3620;">config</code> for partner names,
+      <code style="background:#f5ede0;padding:1px 6px;border-radius:4px;font-size:13px;color:#5c3620;">habits</code> for the habit list, and
+      <code style="background:#f5ede0;padding:1px 6px;border-radius:4px;font-size:13px;color:#5c3620;">logs</code> for daily check-ins.
+      No external datasets — everything is user-generated.
+    </p>
+
+    <div class="tech-badges">
+      <span class="badge">Python</span>
+      <span class="badge">Streamlit</span>
+      <span class="badge">SQLite</span>
+      <span class="badge">Plotly</span>
+      <span class="badge">Inter Font</span>
+    </div>
+  </div>
+
+  <div class="gradient-divider"></div>
+
+  <!-- ── SECTION 3 ── -->
+  <div class="section page-break">
+    <div class="section-header">
+      <span class="section-number">Section 03</span>
+      <h2 class="section-title">The Prompts That Built It</h2>
+    </div>
+    <p class="body-text" style="margin-bottom:32px;">Each feature started with a prompt. Here's exactly what I used:</p>
+    <div class="steps-list">
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">1</div>
+          <div class="step-title">Initial Scaffold</div>
+        </div>
+        <div class="prompt-block">
+          Build me a shared habit tracker for two people — a couple. It should feel warm and cozy, not clinical. Use a beige color palette, clean fonts, sidebar navigation. Store data in SQLite. Use Streamlit.
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">2</div>
+          <div class="step-title">Tracking Feature</div>
+        </div>
+        <div class="prompt-block">
+          Add a Today's Habits page where both partners can log each habit as Done or Missed. Show score cards per person showing how many they completed today. If a habit is only assigned to one person, show N/A for the other.
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">3</div>
+          <div class="step-title">Analytics Dashboard</div>
+        </div>
+        <div class="prompt-block">
+          Add a dashboard with: overall completion % per person with a trophy card showing who's ahead, a daily completion line chart, a per-habit bar chart, a perfect-day streak counter, and a heatmap per person.
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">4</div>
+          <div class="step-title">Visual Redesign</div>
+        </div>
+        <div class="prompt-block">
+          Redesign the entire app with a premium warm aesthetic. Use <code style="background:rgba(255,255,255,0.5);padding:1px 5px;border-radius:3px;font-style:normal;">#faf7f2</code> background, <code style="background:rgba(255,255,255,0.5);padding:1px 5px;border-radius:3px;font-style:normal;">#2c1a0e</code> text, Inter font, rounded cards with subtle shadows, pill-style sidebar nav, and a hero banner on the main page.
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">5</div>
+          <div class="step-title">Bug Fix</div>
+        </div>
+        <div class="prompt-block">
+          There are blank white boxes appearing on the Manage and Settings pages above the forms. Fix them.
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">6</div>
+          <div class="step-title">QA Pass</div>
+        </div>
+        <div class="prompt-block">
+          Run the app, screenshot all 4 pages, and fix anything that looks broken — layout, text visibility, spacing, colors.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="gradient-divider"></div>
+
+  <!-- ── SECTION 5 ── -->
+  <div class="section page-break">
+    <div class="section-header">
+      <span class="section-number">Section 04</span>
+      <h2 class="section-title">App Walkthrough</h2>
+    </div>
+    <div class="screenshot-grid">
+      <div class="screenshot-placeholder">
+        <span class="screenshot-placeholder-icon">📅</span>
+        <span class="screenshot-label">Screenshot 1: Today's Habits page</span>
+      </div>
+      <div class="screenshot-placeholder">
+        <span class="screenshot-placeholder-icon">➕</span>
+        <span class="screenshot-label">Screenshot 2: Manage Rituals page</span>
+      </div>
+      <div class="screenshot-placeholder">
+        <span class="screenshot-placeholder-icon">📊</span>
+        <span class="screenshot-label">Screenshot 3: Analytics Dashboard</span>
+      </div>
+      <div class="screenshot-placeholder">
+        <span class="screenshot-placeholder-icon">⚙️</span>
+        <span class="screenshot-label">Screenshot 4: Settings page</span>
+      </div>
+    </div>
+    <p class="screenshot-note">↑ Insert actual screenshots from the running app</p>
+  </div>
+
+  <div class="gradient-divider"></div>
+
+  <!-- ── SECTION 6 ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">Section 05</span>
+      <h2 class="section-title">What I Learned from Vibe Coding</h2>
+    </div>
+    <div class="learning-cards">
+
+      <div class="learning-card">
+        <div class="learning-num">1</div>
+        <div class="learning-content">
+          <div class="learning-headline">"<span>Precision in prompts = precision in output</span>"</div>
+          <div class="learning-detail">The more specific I was about design details — exact hex colors, font weights, border radii — the better the result. Vague prompts produce vague apps. Specific prompts produce exactly what you imagined.</div>
+        </div>
+      </div>
+
+      <div class="learning-card">
+        <div class="learning-num">2</div>
+        <div class="learning-content">
+          <div class="learning-headline">"<span>Screenshots are worth a thousand words</span>"</div>
+          <div class="learning-detail">Sharing a screenshot of a bug was 10x faster than describing it in text. Visual context transformed debugging from frustrating to almost instant. When something looks wrong, show it.</div>
+        </div>
+      </div>
+
+      <div class="learning-card">
+        <div class="learning-num">3</div>
+        <div class="learning-content">
+          <div class="learning-headline">"<span>Context is the codebase</span>"</div>
+          <div class="learning-detail">The more context I gave — existing patterns, constraints, prior decisions — the more coherent the output. Treating the AI like a new team member who needs onboarding (not a magic oracle) consistently produced better, more maintainable results.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="gradient-divider"></div>
+
+  <!-- ── SECTION 7 ── -->
+  <div class="section page-break">
+    <div class="section-header">
+      <span class="section-number">Section 06</span>
+      <h2 class="section-title">The Result</h2>
+    </div>
+    <div class="closing-block">
+      <div class="closing-title">Our Rituals — shipped. 🌿</div>
+      <p class="closing-text">
+        With Our Rituals, any two people can log habits together, check who's ahead, and
+        low-key compete over streaks. It's a daily touchpoint that keeps both people
+        accountable without feeling like work — and genuinely fun. And the concept doesn't stop at two —
+        it's easily extensible to groups: best friends holding each other to a fitness goal,
+        a family building healthy rituals together, a team running a shared challenge.
+        Wherever there's a habit worth keeping, this can be the place it lives.
+        The hardest thing wasn't the code — it was <em>getting the vibe exactly right</em>.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    🌿 Our Rituals &nbsp;·&nbsp; Built with vibe coding + <span>Claude</span> &nbsp;·&nbsp; June 2026
+  </footer>
+
+</div>
+</body>
+</html>
